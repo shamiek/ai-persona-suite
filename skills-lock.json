@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "skills": {
+    "pdf-to-markdown": {
+      "source": "pspdfkit-labs/nutrient-skills",
+      "sourceType": "github",
+      "skillPath": "plugins/pdf-to-markdown/skills/pdf-to-markdown/SKILL.md",
+      "computedHash": "5410722e176f7274ce6bd147ec7c4abb77ebcf14546fbb189cf052a5b461b7cc"
+    }
+  }
+}
