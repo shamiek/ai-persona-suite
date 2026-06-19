@@ -10,8 +10,8 @@ import os
 import shutil
 import soundfile as sf
 
-from backend.database import get_session
-from backend.models import Persona
+from summarizer_backend.database import get_session
+from summarizer_backend.models import Persona
 
 # Global TTS Engine
 tts_engine = None
@@ -65,7 +65,7 @@ class PersonaRead(BaseModel):
     voice_sample_path: Optional[str] = None
 
 from persona_backend.ingestion import extract_voice_sample, process_pdf_document
-from backend.models import PersonaSource, VideoSegment, PdfSegment, ChatMessage
+from summarizer_backend.models import PersonaSource, VideoSegment, PdfSegment, ChatMessage
 import ollama
 
 # --- Additional Schemas ---
@@ -96,7 +96,7 @@ def persona_chat(persona_id: uuid.UUID, req: ChatRequest, session: Session = Dep
         raise HTTPException(status_code=404, detail="Persona not found")
 
     # 1. Embed user query
-    from backend.pipeline import EMBED_MODEL
+    from summarizer_backend.pipeline import EMBED_MODEL
     query_embed_resp = ollama.embed(model=EMBED_MODEL, input=req.content)
     query_vector = query_embed_resp.embeddings[0] if hasattr(query_embed_resp, "embeddings") else query_embed_resp['embeddings'][0]
 
@@ -246,8 +246,8 @@ async def upload_epub(persona_id: uuid.UUID, file: UploadFile = File(...), sessi
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
 
-from backend.pipeline import get_video_id, process_video_task, processing_status
-from backend.models import Video, PersonaSource
+from summarizer_backend.pipeline import get_video_id, process_video_task, processing_status
+from summarizer_backend.models import Video, PersonaSource
 from fastapi import BackgroundTasks
 
 class VideoLinkRequest(BaseModel):

@@ -5,9 +5,9 @@ from sqlmodel import Session
 from fastapi import UploadFile
 import ollama
 
-from backend.database import engine
-from backend.models import Persona, PersonaSource, PdfDocument, PdfSegment
-from backend.pipeline import get_video_id
+from summarizer_backend.database import engine
+from summarizer_backend.models import Persona, PersonaSource, PdfDocument, PdfSegment
+from summarizer_backend.pipeline import get_video_id
 
 EMBED_MODEL = "nomic-embed-text"
 

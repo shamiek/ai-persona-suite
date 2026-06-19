@@ -56,7 +56,7 @@ A tool to create "Digital Twins" of internet personalities, authors, or lecturer
 ### Initialization
 The python dependencies are managed by `uv` and will be auto-resolved when you run the backends. For the frontends, install the Node modules:
 ```bash
-cd frontend && npm install
+cd summarizer-frontend && npm install
 cd ../persona-frontend && npm install
 ```
 
@@ -92,11 +92,11 @@ docker compose up -d
 ### Step 2: Start the Video Summarizer (Terminals 2 & 3)
 **Backend (Port 8000):**
 ```bash
-uv run uvicorn backend.main:app --port 8000
+uv run uvicorn summarizer_backend.main:app --port 8000
 ```
 **Frontend (Port 3000):**
 ```bash
-cd frontend && npm run dev
+cd summarizer-frontend && npm run dev
 ```
 Access the Summarizer at **http://localhost:3000**
 
@@ -122,7 +122,7 @@ If you have a dedicated NVIDIA GPU, you can drastically reduce processing times 
 To enable GPU acceleration, update the `device` flags in the python scripts:
 
 **1. Faster-Whisper (Transcription)**
-Open `backend/pipeline.py` and `persona_backend/ingestion.py`. Find the Whisper initialization:
+Open `summarizer_backend/pipeline.py` and `persona_backend/ingestion.py`. Find the Whisper initialization:
 ```python
 # Change this:
 model = WhisperModel("base", device="cpu", compute_type="int8")

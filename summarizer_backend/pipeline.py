@@ -7,8 +7,8 @@ from pytubefix import YouTube
 from faster_whisper import WhisperModel
 import ollama
 
-from backend.models import Video, VideoSegment, UserVideo, ChatMessage
-from backend.database import engine
+from summarizer_backend.models import Video, VideoSegment, UserVideo, ChatMessage
+from summarizer_backend.database import engine
 
 EMBED_MODEL = "nomic-embed-text"
 MODEL_NAME = "llama3.1:8b"

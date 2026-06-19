@@ -7,9 +7,9 @@ from pydantic import BaseModel
 import uuid
 import ollama
 
-from backend.database import init_db, get_session
-from backend.models import User, Video, UserVideo, ChatMessage, VideoSegment
-from backend.pipeline import process_video_task, get_video_id, processing_status, EMBED_MODEL, MODEL_NAME
+from summarizer_backend.database import init_db, get_session
+from summarizer_backend.models import User, Video, UserVideo, ChatMessage, VideoSegment
+from summarizer_backend.pipeline import process_video_task, get_video_id, processing_status, EMBED_MODEL, MODEL_NAME
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):

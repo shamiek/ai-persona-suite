@@ -1,7 +1,7 @@
 import os
 from sqlmodel import SQLModel, create_engine, Session
 from sqlalchemy import text
-from backend.models import *
+from summarizer_backend.models import *
 
 DATABASE_URL = os.getenv("DATABASE_URL", "postgresql+psycopg://myuser:mypassword@localhost:5432/videosummarizer")
 
